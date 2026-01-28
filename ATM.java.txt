@@ -1,0 +1,74 @@
+import java.util.Scanner;
+
+public class ATM {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        Account user = new Account("1001", "1234", 5000.0);
+
+        int attempts = 0;
+
+        while (attempts < 3) {
+
+            System.out.print("Enter PIN: ");
+            String inputPin = sc.next();
+
+            if (user.validatePin(inputPin)) {
+
+                System.out.println("\nLogin Successful!\n");
+
+                while (true) {
+
+                    System.out.println("----- ATM MENU -----");
+                    System.out.println("1. Check Balance");
+                    System.out.println("2. Deposit");
+                    System.out.println("3. Withdraw");
+                    System.out.println("4. Exit");
+
+                    System.out.print("Choose option: ");
+                    int choice = sc.nextInt();
+
+                    switch (choice) {
+
+                        case 1:
+                            System.out.println("Balance: ₹" + user.checkBalance());
+                            break;
+
+                        case 2:
+                            System.out.print("Enter Amount: ");
+                            double dep = sc.nextDouble();
+                            user.deposit(dep);
+                            break;
+
+                        case 3:
+                            System.out.print("Enter Amount: ");
+                            double wd = sc.nextDouble();
+
+                            try {
+                                user.withdraw(wd);
+                            } catch (InsufficientFundsException e) {
+                                System.out.println(e.getMessage());
+                            }
+                            break;
+
+                        case 4:
+                            System.out.println("Thank You for Using ATM!");
+                            System.exit(0);
+
+                        default:
+                            System.out.println("Invalid Option!");
+                    }
+                }
+
+            } else {
+                attempts++;
+                System.out.println("Wrong PIN! Attempts left: " + (3 - attempts));
+            }
+        }
+
+        System.out.println("Account Locked! Too many wrong attempts.");
+        sc.close();
+    }
+}

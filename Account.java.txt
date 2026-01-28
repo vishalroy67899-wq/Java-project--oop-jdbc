@@ -1,0 +1,39 @@
+public class Account {
+
+    private String accountNumber;
+    private String pin;
+    private double balance;
+
+    public Account(String accNo, String pin, double balance) {
+        this.accountNumber = accNo;
+        this.pin = pin;
+        this.balance = balance;
+    }
+
+    public boolean validatePin(String inputPin) {
+        return pin.equals(inputPin);
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Amount Deposited Successfully!");
+        } else {
+            System.out.println("Invalid Amount!");
+        }
+    }
+
+    public void withdraw(double amount) throws InsufficientFundsException {
+
+        if (amount > balance) {
+            throw new InsufficientFundsException("Insufficient Balance!");
+        } else {
+            balance -= amount;
+            System.out.println("Please collect your cash.");
+        }
+    }
+
+    public double checkBalance() {
+        return balance;
+    }
+}
